@@ -18,6 +18,11 @@ scratch/
 # Built APKs
 *.apk
 
+# Signing keys and secrets
+*.jks
+*.keystore
+keystore.properties
+
 # GitHub CLI binary
 gh
 gh_*
