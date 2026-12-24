@@ -1,31 +1,52 @@
 <resources>
-    <string name="app_name">一键调试 / OneKey USB Debug</string>
-    <string name="tile_label">一键USB调试</string>
-    
-    <!-- Permission Request Screen -->
-    <string name="permission_required_title">需要 ADB 权限授权</string>
-    <string name="permission_required_desc">本软件在免 Root 下运行，需要通过电脑 ADB 授予安全设置写入权限。请将手机连接至电脑并开启 USB 调试，然后在电脑终端执行以下命令：</string>
-    <string name="copy_command">复制 ADB 命令</string>
-    <string name="copied_toast">已复制到剪贴板</string>
-    <string name="check_permission">我已授权，检测权限</string>
-    <string name="permission_error_toast">未检测到权限，请确认命令执行成功</string>
-    <string name="permission_success_toast">授权成功！</string>
-    <string name="root_grant">使用 Root 自动授权</string>
-    <string name="root_success_toast">Root 授权成功！</string>
-    <string name="root_failed_toast">Root 授权失败，请确认设备已 Root 并允许了 Root 权限申请</string>
+    <string name="app_name">OneKey USB Debug</string>
+    <string name="tile_label">USB Debug</string>
+    <string name="tile_label_on">USB Debug: On</string>
+    <string name="tile_label_off">USB Debug: Off</string>
 
-    <!-- Main Screen -->
-    <string name="status_title">调试控制中心</string>
-    <string name="developer_options_title">开发者选项</string>
-    <string name="developer_options_desc">系统开发和调试功能的总开关</string>
-    <string name="usb_debug_title">USB 调试</string>
-    <string name="usb_debug_desc">允许通过电脑调试手机、运行 ADB 指令</string>
-    <string name="bypass_restrictions_title">解除定制系统限制</string>
-    <string name="bypass_restrictions_desc">自动解除小米安全调试/输入、OPPO权限监控、应用安装扫描等限制</string>
-    <string name="enable_all">一键开启所有</string>
-    <string name="disable_all">一键关闭所有</string>
-    
-    <!-- Usage guide -->
-    <string name="qs_tile_guide_title">💡 快捷使用提示</string>
-    <string name="qs_tile_guide_desc">你可以在手机的下拉快捷通知栏中，添加“一键USB调试”磁贴，无需打开应用即可随时秒切换状态！\n\n另外，它还支持通过 Tasker/MacroDroid 发送广播进行控制，广播 Action 如下：\ncom.lovelyterry.onekey.usbdebug.action.TOGGLE</string>
+    <!-- Permission Setup -->
+    <string name="permission_required_title">ADB Permission Required</string>
+    <string name="permission_required_desc">No root is needed. Enable USB debugging once, connect to a computer, and run the command below to grant permission:</string>
+    <string name="copy_command">Copy Command</string>
+    <string name="copied_toast">Copied to clipboard</string>
+    <string name="check_permission">Verify Permission</string>
+    <string name="permission_error_toast">Permission not detected yet</string>
+    <string name="permission_success_toast">Permission granted</string>
+    <string name="root_grant">Grant with Root</string>
+    <string name="root_success_toast">Permission granted via root</string>
+    <string name="root_failed_toast">Root grant failed</string>
+
+    <!-- Dashboard -->
+    <string name="status_enabled">Debugging Enabled</string>
+    <string name="status_disabled">Debugging Disabled</string>
+    <string name="status_partial">Partially Enabled</string>
+    <string name="status_summary_enabled">Developer options and USB debugging are active</string>
+    <string name="status_summary_disabled">Developer options and USB debugging are off</string>
+    <string name="status_summary_partial">Some debugging switches are currently off</string>
+
+    <string name="section_controls">Controls</string>
+    <string name="developer_options_title">Developer Options</string>
+    <string name="developer_options_desc">System developer settings master switch</string>
+    <string name="usb_debug_title">USB Debugging</string>
+    <string name="usb_debug_desc">Allow ADB commands over USB</string>
+    <string name="wireless_debug_title">Wireless Debugging</string>
+    <string name="wireless_debug_desc">Allow ADB over Wi-Fi (requires active Wi-Fi)</string>
+    <string name="bypass_restrictions_title">Bypass ROM Restrictions</string>
+    <string name="bypass_restrictions_desc">Disable install checks, permission monitor, and secure input locks</string>
+
+    <string name="enable_all">Enable All</string>
+    <string name="disable_all">Disable All</string>
+    <string name="open_dev_settings">Open Developer Options</string>
+    <string name="open_settings_failed">Unable to open settings page</string>
+    <string name="enabled_all_toast">All debugging options enabled</string>
+    <string name="disabled_all_toast">Default settings restored</string>
+
+    <!-- Tile & Receiver Messages -->
+    <string name="tile_permission_missing">Open OneKey USB Debug first to grant ADB permission</string>
+    <string name="tile_enabled_toast">Debugging enabled</string>
+    <string name="tile_disabled_toast">Debugging disabled</string>
+    <string name="receiver_permission_missing">OneKey USB Debug: Missing ADB permission</string>
+    <string name="receiver_enabled_toast">OneKey USB Debug: Enabled</string>
+    <string name="receiver_disabled_toast">OneKey USB Debug: Disabled</string>
+    <string name="receiver_failed_toast">OneKey USB Debug: Failed (%1$s)</string>
 </resources>

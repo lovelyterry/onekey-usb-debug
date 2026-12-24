@@ -1,0 +1,52 @@
+<resources>
+    <string name="app_name">OneKey USB Debug</string>
+    <string name="tile_label">一键调试</string>
+    <string name="tile_label_on">调试已开启</string>
+    <string name="tile_label_off">调试已关闭</string>
+
+    <!-- 权限引导 -->
+    <string name="permission_required_title">需要 ADB 授权</string>
+    <string name="permission_required_desc">无需 Root。请先开启 USB 调试并连接电脑，在终端中执行以下命令完成一次性授权：</string>
+    <string name="copy_command">复制命令</string>
+    <string name="copied_toast">已复制到剪贴板</string>
+    <string name="check_permission">重新检测权限</string>
+    <string name="permission_error_toast">暂未检测到授权</string>
+    <string name="permission_success_toast">授权成功</string>
+    <string name="root_grant">通过 Root 授权</string>
+    <string name="root_success_toast">Root 授权成功</string>
+    <string name="root_failed_toast">Root 授权失败</string>
+
+    <!-- 主界面 -->
+    <string name="status_enabled">调试已开启</string>
+    <string name="status_disabled">调试已关闭</string>
+    <string name="status_partial">部分已开启</string>
+    <string name="status_summary_enabled">开发者选项与 USB 调试均已打开</string>
+    <string name="status_summary_disabled">开发者选项与 USB 调试当前处于关闭状态</string>
+    <string name="status_summary_partial">当前仅有部分调试开关处于开启状态</string>
+
+    <string name="section_controls">开关选项</string>
+    <string name="developer_options_title">开发者选项</string>
+    <string name="developer_options_desc">系统开发与调试功能的总开关</string>
+    <string name="usb_debug_title">USB 调试</string>
+    <string name="usb_debug_desc">允许通过数据线连接电脑执行 ADB 命令</string>
+    <string name="wireless_debug_title">无线调试</string>
+    <string name="wireless_debug_desc">通过 Wi-Fi 连接 ADB（需已连接 Wi-Fi）</string>
+    <string name="bypass_restrictions_title">解除系统限制</string>
+    <string name="bypass_restrictions_desc">关闭安装验证、权限监控及安全输入限制</string>
+
+    <string name="enable_all">一键开启</string>
+    <string name="disable_all">一键关闭</string>
+    <string name="open_dev_settings">打开开发者选项</string>
+    <string name="open_settings_failed">无法打开设置页面</string>
+    <string name="enabled_all_toast">已开启全部调试选项</string>
+    <string name="disabled_all_toast">已恢复默认设置</string>
+
+    <!-- 磁贴与广播提示 -->
+    <string name="tile_permission_missing">请先打开 OneKey USB Debug 完成 ADB 授权</string>
+    <string name="tile_enabled_toast">调试已开启</string>
+    <string name="tile_disabled_toast">调试已关闭</string>
+    <string name="receiver_permission_missing">OneKey USB Debug：未授予 ADB 权限</string>
+    <string name="receiver_enabled_toast">OneKey USB Debug：已开启</string>
+    <string name="receiver_disabled_toast">OneKey USB Debug：已关闭</string>
+    <string name="receiver_failed_toast">OneKey USB Debug：执行失败（%1$s）</string>
+</resources>

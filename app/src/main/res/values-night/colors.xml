@@ -1,0 +1,28 @@
+<resources>
+    <color name="bg_window">#111214</color>
+    <color name="bg_surface">#1A1C1F</color>
+    <color name="bg_code">#22252A</color>
+    <color name="border_subtle">#2A2D33</color>
+    <color name="divider">#25282D</color>
+
+    <color name="text_primary">#F3F4F6</color>
+    <color name="text_secondary">#9CA3AF</color>
+    <color name="text_tertiary">#6B7280</color>
+    <color name="text_on_accent">#FFFFFF</color>
+
+    <color name="accent">#3B82F6</color>
+    <color name="btn_tonal_bg">#1E3254</color>
+    <color name="btn_tonal_text">#93C5FD</color>
+
+    <color name="status_on">#22C55E</color>
+    <color name="status_partial">#F59E0B</color>
+    <color name="status_off">#6B7280</color>
+
+    <color name="danger_bg">#C93B32</color>
+    <color name="danger_text">#FFFFFF</color>
+    <color name="danger_border">#C93B32</color>
+
+    <color name="ripple_dark">#26FFFFFF</color>
+    <color name="ripple_light">#33FFFFFF</color>
+    <color name="switch_track_off">#3F444E</color>
+</resources>

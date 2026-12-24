@@ -1,69 +1,114 @@
-# 一键调试 / OneKey USB Debug (免 Root APK 版本)
+<div align="center">
 
-这是一个方便实用的 Android 轻量级工具，旨在通过免 Root 的方式（仅需一次 ADB 授权），为 Android 开发者和高级用户提供瞬间开启或关闭 **USB 调试**、**开发者选项**，以及自动绕过定制系统（如小米 HyperOS/MIUI、OPPO ColorOS 等）安全限制的能力。
+# OneKey USB Debug
 
----
+![Android](https://img.shields.io/badge/Platform-Android%208.0+-3DDC84?style=flat-square&logo=android&logoColor=white)
+![Zero Deps](https://img.shields.io/badge/Dependencies-None-2563eb?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-16a34a?style=flat-square)
 
-## ✨ 核心特性 | Features
+<p>免 Root 的轻量 Android 调试开关工具，一次 ADB 授权后即可通过应用、快捷磁贴或广播一键切换开发者选项、USB 调试与常见系统限制。</p>
+<p>不用每次先开开发者选项、翻找 USB 调试、再等上十几秒风险提示倒计时，减少寿命浪费。</p>
 
-- **🛡️ 免 Root 运行**：无需解锁 Bootloader 或获取 Root 权限，仅需在电脑端使用 ADB 授予一次权限即可永久生效。
-- **⚡ 下拉栏快捷磁贴 (Quick Settings Tile)**：支持将“一键调试”磁贴添加到系统下拉通知栏，无需打开应用，随时随地秒级切换。
-- **🤖 自动化广播支持 (Broadcast Receiver)**：支持 Tasker、MacroDroid 等自动化软件通过发送系统广播来触发控制：
-  *   **广播 Action**: `com.lovelyterry.onekey.usbdebug.action.TOGGLE`
-  *   **广播参数 (可选)**: 携带 Boolean 类型的 `enable` 参数，指定是开启 (`true`) 还是关闭 (`false`)，若不携带参数则在当前状态之间轮摆切换。
-- **🔓 自动解除系统限制**：一键开启时，会自动配置并锁定以下高级安全设置，省去手动确认和插卡等繁琐限制：
-  *   允许通过 ADB 进行模拟点击与输入（解除 MIUI/HyperOS 安全调试限制）
-  *   禁用 ADB 应用安装的扫描和人工弹窗确认
-  *   关闭各种权限监控（如 OPPO Permission Monitor 等）
+<p>
+  <a href="#features">主要功能</a> ·
+  <a href="#setup">授权步骤</a> ·
+  <a href="#usage">使用方式</a> ·
+  <a href="#broadcast">广播接口</a> ·
+  <a href="#structure">目录结构</a> ·
+  <a href="#license">开源协议</a>
+</p>
 
----
-
-## 📥 安装与授权指南 | Setup Guide
-
-### 第一步：安装 APK
-1. 使用电脑编译此项目生成 APK，或直接下载打包好的 APK 安装包。
-2. 安装到手机中。
-
-### 第二步：进行一次性 ADB 授权
-为了让应用有权修改系统调试状态，需要通过电脑授权 `WRITE_SECURE_SETTINGS` 权限（该权限仅能通过 ADB 赋予，但授予后可跨重启永久有效）：
-
-1. 手机打开系统的 **开发者选项**，开启 **USB 调试**（如果是小米/红米等定制系统，还需开启 **“USB 调试（安全设置）”**，即允许通过 ADB 修改系统设置）。
-2. 将手机通过 USB 连接至电脑。
-3. 在电脑终端（Windows 使用 PowerShell / CMD，Mac / Linux 使用 Terminal）中执行以下命令：
-   ```bash
-   adb shell pm grant com.onekey.usbdebug android.permission.WRITE_SECURE_SETTINGS
-   ```
-4. 授权成功后，打开手机上的“一键调试” App，此时会显示控制面板。
+</div>
 
 ---
 
-## 🛠️ 使用方法 | Usage
+<div align="center">
+<h2 id="features">主要功能</h2>
 
-### 方式一：下拉快捷磁贴（最推荐）
-1. 下拉手机通知栏，点击“编辑磁贴/排序”按钮。
-2. 找到名为 **“一键USB调试”** 的磁贴，将其拖动到常用磁贴区域。
-3. 此后，无论在任何界面，直接下拉状态栏点一下磁贴即可随时一键强开/强关调试及开发者选项。
+| 功能 | 说明 |
+| :---: | :--- |
+| **免 Root 切换** | 仅需通过 ADB 授予一次 `WRITE_SECURE_SETTINGS` 权限，重启后依然保留 |
+| **快捷磁贴** | 可添加到系统下拉面板，不用打开应用直接开关 |
+| **广播控制** | 支持 Tasker、MacroDroid 等自动化工具通过广播触发 |
+| **解除系统限制** | 可同步关闭安装验证、权限监控及小米/OPPO 等定制系统的安全输入限制 |
+| **跟随系统** | 自动适配浅色/深色主题及中英文系统语言 |
+| **零依赖** | 纯原生 Android SDK 实现，体积小、无多余后台 |
 
-### 方式二：应用内一键切换
-1. 打开“一键调试” App。
-2. 点击底部的 **“一键开启所有”** 或 **“一键关闭所有”** 大按钮。
-3. 也可以单独控制“开发者选项”、“USB调试”以及“定制系统限制”的细分开关。
-
-### 方式三：配合自动化工具
-在 Tasker 或 MacroDroid 中，配置事件触发时发送如下意图（Intent）：
-- **Action**: `com.onekey.usbdebug.action.TOGGLE`
-- **Target**: `Broadcast Receiver`
-- **Extras**: `enable:true` (开启) 或 `enable:false` (关闭)
+</div>
 
 ---
 
-## 📂 项目目录结构 | Folder Structure
+<div align="center">
+<h2 id="setup">授权步骤</h2>
+</div>
 
-*   `app/`：免 Root APK 项目的核心源代码与配置。
-*   `settings.gradle` & `build.gradle`：标准的 Android Gradle 构建配置。
+1. 安装编译好的 APK（`minSdk 26`，支持 Android 8.0 及以上）。
+2. 打开手机的 **开发者选项** 和 **USB 调试**。小米/红米机型同时打开 **USB 调试（安全设置）**。
+3. 使用数据线连接电脑，执行以下命令：
+
+```bash
+adb shell pm grant com.onekey.usbdebug android.permission.WRITE_SECURE_SETTINGS
+```
+
+> [!NOTE]
+> 已 Root 的设备可直接点击应用内的「通过 Root 授权」按钮完成授权。
 
 ---
 
-## 📄 许可证 | License
+<div align="center">
+<h2 id="usage">使用方式</h2>
 
-[MIT License](./LICENSE)
+| 方式 | 操作 |
+| :---: | :--- |
+| **快捷磁贴** | 下拉通知栏编辑快捷开关，将「一键调试」拖入常用区域，点击即可切换 |
+| **应用内操作** | 打开 OneKey USB Debug，可单独控制各项开关，或点击底部按钮一键开启/一键关闭 |
+| **自动化广播** | 在 Tasker / MacroDroid 中发送广播触发，详见下方参数说明 |
+
+</div>
+
+---
+
+<div align="center">
+<h2 id="broadcast">广播接口</h2>
+
+| 参数 | 值 | 说明 |
+| :---: | :--- | :--- |
+| **Action** | `com.onekey.usbdebug.action.TOGGLE` | 必填 |
+| **Target** | `Broadcast Receiver` | 静态注册，支持外部直接调用 |
+| **Extra: `enable`** | `true` / `false`（Boolean） | 可选，不传时自动在开启/关闭之间切换 |
+
+</div>
+
+示例（通过 ADB 调试广播）：
+
+```bash
+# 开启
+adb shell am broadcast -a com.onekey.usbdebug.action.TOGGLE --ez enable true
+
+# 关闭
+adb shell am broadcast -a com.onekey.usbdebug.action.TOGGLE --ez enable false
+
+# 切换当前状态
+adb shell am broadcast -a com.onekey.usbdebug.action.TOGGLE
+```
+
+---
+
+<div align="center">
+<h2 id="structure">目录结构</h2>
+
+| 路径 | 说明 |
+| :--- | :--- |
+| `app/` | 应用源码、布局与资源文件 |
+| `build.gradle` / `settings.gradle` | Gradle 构建配置 |
+
+</div>
+
+---
+
+<div align="center">
+<h2 id="license">开源协议</h2>
+
+<p>本项目基于 <a href="./LICENSE">MIT License</a> 开源。</p>
+
+</div>
